@@ -17,15 +17,11 @@ public class Inventory {
         return count;
     }
 
-    public void setCount(int count){
-        this.count = count;
-    }
-
     public double calculateTotalValue() {
         return product.getPrice() * count;
     }
-    public void DisplayInventory(){
-        product.DisplayProduct();
-        System.out.println("Count: " + count + "\nTotal Value: " + calculateTotalValue());
+    @Override
+    public String toString(){
+        return product.getName() + " | count: " + count + " | total: " + calculateTotalValue();
     }
 }

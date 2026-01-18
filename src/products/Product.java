@@ -1,5 +1,6 @@
 package products;
 import suppliers.Supplier;
+import java.util.Objects;
 
 public class Product {
     private int id;
@@ -31,15 +32,21 @@ public class Product {
         return supplier;
     }
 
-
-    public void setName(String name){
-        this.name = name;
-    }
-    public void setPrice(double price) {
-        this.price = price;
+    @Override
+    public String toString(){
+        return name + " (" + price + ")";
     }
 
-    public void DisplayProduct(){
-        System.out.println("Product ID: " + "\nProduct Name: " + name + "\nProduct Price: " + price + "\nProduct Supplier: " + supplier.getName());
+    @Override
+    public boolean equals(Object o){
+        if (this == o) return true;
+        if (!(o instanceof Product)) return false;
+        Product product = (Product) o;
+        return id == product.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
